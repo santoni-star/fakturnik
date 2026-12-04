@@ -1,10 +1,10 @@
-<div align="center">
+﻿<div align="center">
 
 <img src="assets/fakturnik_logo.png" width="84" alt="Fakturnik" />
 
 # Fakturnik — Faktury KSeF FA(3) `v3.6.0`
 
-[🇺🇦 Українська](README.md) · **🇵🇱 Polski** · [🇬🇧 English](README.en.md) · [🔒 Polityka prywatności](PRIVACY.md)
+[🇬🇧 English](README.md) · **🇵🇱 Polski** · [🇺🇦 Українська](README.ua.md) · [🔒 Polityka prywatności](PRIVACY.md)
 
 [![Release](https://img.shields.io/badge/Release-v3.6.0-4f46e5?style=for-the-badge)](https://github.com/santoni-star/fakturnik/releases/tag/v3.6.0)
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-0ea5e9?style=for-the-badge)](https://github.com/santoni-star/fakturnik/releases/latest)
