@@ -1,37 +1,79 @@
 ﻿<div align="center">
 
-<img src="assets/fakturnik_logo.png" width="84" alt="Fakturnik" />
+<img src="assets/fakturnik_logo.png" width="92" alt="Fakturnik Logo" />
 
-# Fakturnik — Faktury KSeF FA(3) `v3.6.0`
+# Fakturnik — Польські е-фактури KSeF 2.0 і FA(3)
 
-[🇬🇧 English](README.md) · [🇵🇱 Polski](README.pl.md) · **🇺🇦 Українська** · [🔒 Privacy Policy](PRIVACY.md)
+**Local-First десктопний (Windows 10/11) та мобільний (HTTPS + QR) застосунок для підприємців і бухгалтерів у Польщі.**
+
+[🇬🇧 English](README.md) · [🇵🇱 Polski](README.pl.md) · **🇺🇦 Українська**
 
 [![Release](https://img.shields.io/badge/Release-v3.6.0-4f46e5?style=for-the-badge)](https://github.com/santoni-star/fakturnik/releases/tag/v3.6.0)
-[![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-0ea5e9?style=for-the-badge)](https://github.com/santoni-star/fakturnik/releases/latest)
-[![Schema](https://img.shields.io/badge/KSeF%202.0-FA(3)%201--0E-10b981?style=for-the-badge)](#1-повний-цикл-ksef-20-test--demo--produkcja)
+[![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64)-0ea5e9?style=for-the-badge)](https://github.com/santoni-star/fakturnik/releases/latest)
+[![KSeF](https://img.shields.io/badge/KSeF%202.0-FA(3)%201--0E-10b981?style=for-the-badge)](docs/KSEF_GUIDE.md)
 [![Privacy](https://img.shields.io/badge/Local--First-Windows%20DPAPI-0f172a?style=for-the-badge)](PRIVACY.md)
 
-**Local-First** десктопний (Windows 10/11) та мобільний (**HTTPS + QR**) застосунок для підприємців і бухгалтерів у Польщі (**JDG**, **Sp. z o.o.**, *biura rachunkowe*), створений для повної роботи з **KSeF 2.0** та структурою е-фактур **FA(3) (`1-0E`)**.
+<br/>
 
-Усі сертифікати `.p12`, API-ключі, база даних SQLite та архів документів UPO зберігаються **виключно локально** на вашому комп'ютері та шифруються через **Windows DPAPI** — без передачі бухгалтерських даних у сторонні хмари.
-
-[⬇️ Завантажити інсталятор (`Fakturnik-Setup-3.6.0.exe`)](https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/Fakturnik-Setup-3.6.0.exe) · [📦 Всі файли релізу (`v3.6.0`)](https://github.com/santoni-star/fakturnik/releases/tag/v3.6.0)
+**[⬇️ Завантажити інсталятор Windows (`v3.6.0`)](https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/Fakturnik-Setup-3.6.0.exe)** &nbsp;•&nbsp; **[📦 Пакет Microsoft Store MSIX](https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/Fakturnik-v3.6.0-x64.msix)** &nbsp;•&nbsp; **[📚 Документація](docs/FEATURES.md)**
 
 </div>
 
 ---
 
-## Завантаження (`v3.6.0`)
+## Чому Fakturnik?
 
-| Формат | Опис | Посилання |
-| :--- | :--- | :---: |
-| **Windows Installer (`.exe`)** | Стандартний інсталятор для Windows 10/11 (x64) | [Завантажити `Fakturnik-Setup-3.6.0.exe`](https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/Fakturnik-Setup-3.6.0.exe) |
-| **Microsoft Store (`.msix`)** | Пакет MSIX (Windows 10 2004+ / Windows 11) | [Завантажити `Fakturnik-v3.6.0-x64.msix`](https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/Fakturnik-v3.6.0-x64.msix) |
-| **Portable ZIP (`onedir`)** | Готовий архів без встановлення | [Завантажити `Fakturnik-win64-onedir.zip`](https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/Fakturnik-win64-onedir.zip) |
+- **100% Local-First і приватність:** Усі сертифікати `.p12`, API-ключі, база даних SQLite та архів UPO зберігаються виключно на вашому ПК і шифруються через **Windows DPAPI** — жодної передачі бухгалтерських даних у сторонні хмари.
+- **Повна підтримка KSeF 2.0 (`FA(3) 1-0E`):** Середовища `Test`, `Demo` та `Produkcja`, сертифікати Typ 1 і Typ 2 (`offline24` KOD II), XAdES-BES, Profil Zaufany та режим Multi-NIP для *biur rachunkowych*.
+- **Безкоштовний офлайн OCR:** Вбудований RapidOCR ONNX + вирівнювання сканів OpenCV (`±8°`) + 8 шаблонів польських систем фактурування (`0 AI-кредитів`).
+- **Експорт у бухгалтерські системи та банки:** **Fakturownia.pl**, **inFakt.pl**, **InsERT `.epp`**, **Comarch Optima XML**, **Sage Symfonia**, **`JPK_FA(4)`**, **Elixir-0 (`.pli`)** і банківські **QR-коди ZBP 2D**.
 
 ---
 
-## Скріншоти інтерфейсу
+## Відео-демонстрація інтерфейсу (`v3.6.0`)
+
+### Повний цикл роботи (End-to-End)
+*Темна/світла тема, акцент і шрифт, налаштування NIP, офлайн OCR, звірка PDF/оригіналу, відправка в KSeF, чернетка e-mail, архів UPO та бухгалтерський експорт.*
+
+<p align="center">
+  <img src="assets/demos/05_full_end_to_end_story.webp" alt="Fakturnik — повний цикл роботи" width="100%" />
+</p>
+
+<details>
+<summary><b>▶ 2. Живий PDF-перегляд, Pre-Flight перевірка та відправка в KSeF</b></summary>
+<p align="center">
+  <img src="assets/demos/02_live_pdf_preflight_send_ksef.webp" alt="Живий PDF-перегляд і відправка в KSeF" width="100%" />
+</p>
+<p align="right"><sub><a href="https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/02_live_pdf_preflight_send_ksef.webm">Завантажити повне відео .webm</a></sub></p>
+</details>
+
+<details>
+<summary><b>▶ 3. Офлайн OCR-розпізнавання та Split-Screen звірка з оригіналом</b></summary>
+<p align="center">
+  <img src="assets/demos/03_offline_ocr_import_and_compare.webp" alt="Офлайн OCR і звірка з оригіналом" width="100%" />
+</p>
+<p align="right"><sub><a href="https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/03_offline_ocr_import_and_compare.webm">Завантажити повне відео .webm</a></sub></p>
+</details>
+
+<details>
+<summary><b>▶ 4. Налаштування NIP (Biała Lista VAT), сертифікат .p12 та статус KSeF Test</b></summary>
+<p align="center">
+  <img src="assets/demos/01_onboarding_setup_ksef_test.webp" alt="Налаштування NIP і KSeF Test" width="100%" />
+</p>
+<p align="right"><sub><a href="https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/01_onboarding_setup_ksef_test.webm">Завантажити повне відео .webm</a></sub></p>
+</details>
+
+<details>
+<summary><b>▶ 5. Мобільний доступ (QR + PIN), пакети експорту та База знань</b></summary>
+<p align="center">
+  <img src="assets/demos/04_mobile_qr_export_and_help.webp" alt="Мобільний доступ QR і експорти" width="100%" />
+</p>
+<p align="right"><sub><a href="https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/04_mobile_qr_export_and_help.webm">Завантажити повне відео .webm</a></sub></p>
+</details>
+
+---
+
+## Скріншоти
 
 <table>
   <tr>
@@ -44,7 +86,7 @@
       <sub><b>Стартовий екран: OCR + Mobile QR</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="assets/ksef_health_ui.png" alt="Індикатор KSeF і темна/світла тема" /><br/>
+      <img src="assets/ksef_health_ui.png" alt="Індикатор KSeF і таблиця фактур" /><br/>
       <sub><b>Індикатор з'єднання KSeF та таблиця фактур</b></sub>
     </td>
   </tr>
@@ -52,78 +94,20 @@
 
 ---
 
-## Відео-демонстрації інтерфейсу (`v3.6.0`)
+## Документація
 
-### Повний цикл роботи (End-to-End)
-*Темна тема, акцент, шрифт, NIP, офлайн OCR, звірка PDF/оригіналу, відправка в KSeF, e-mail, архів UPO та бухгалтерський експорт.*
-
-https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/05_full_end_to_end_story.webm
-
-<details>
-<summary><b>▶ 2. Живий PDF-перегляд, Pre-Flight перевірка та відправка в KSeF</b></summary>
-
-https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/02_live_pdf_preflight_send_ksef.webm
-
-</details>
-
-<details>
-<summary><b>▶ 3. Офлайн OCR-розпізнавання та Split-Screen звірка з оригіналом</b></summary>
-
-https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/03_offline_ocr_import_and_compare.webm
-
-</details>
-
-<details>
-<summary><b>▶ 4. Налаштування NIP (Biała Lista VAT), сертифікат .p12 та статус KSeF Test</b></summary>
-
-https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/01_onboarding_setup_ksef_test.webm
-
-</details>
-
-<details>
-<summary><b>▶ 5. Мобільний доступ (QR + PIN), пакети експорту та База знань</b></summary>
-
-https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/04_mobile_qr_export_and_help.webm
-
-</details>
+- **[Повний опис можливостей (`FEATURES.md`)](docs/FEATURES.md)**
+- **[Гайд із KSeF 2.0 і FA(3) (`KSEF_GUIDE.md`)](docs/KSEF_GUIDE.md)**
+- **[Бухгалтерський і банківський експорт (`ACCOUNTING_EXPORTS.md`)](docs/ACCOUNTING_EXPORTS.md)**
+- **[Мобільний доступ HTTPS + QR і Трей (`MOBILE_ACCESS.md`)](docs/MOBILE_ACCESS.md)**
+- **[Політика конфіденційності (`PRIVACY.md`)](PRIVACY.md)**
 
 ---
 
-## Основні можливості
+## Завантаження (`v3.6.0`)
 
-### 1. Повний цикл KSeF 2.0 (`Test` / `Demo` / `Produkcja`)
-- **Живий індикатор з'єднання з KSeF:** крапка статусу у верхній панелі показує стан підключення в реальному часі (онлайн, без `.p12` сертифіката або офлайн) із затримкою та повторною перевіркою за кліком.
-- **Автентифікація:** сертифікати KSeF **Typ 1** (API), **Typ 2** (`offline24` / KOD II), кваліфіковані підписи (`.p12` / `.pfx`, **XAdES-BES**) та вхід через **Profil Zaufany**.
-- **Надсилання та прийом:** поодиноке та пакетне відправлення, синхронізація вхідних і вихідних фактур (`Subject1`, `Subject2`, `Subject3`), автоповтор при `429` і `5xx`.
-- **Мульти-NIP для Biuro Rachunkowe:** керування багатьма профілями платників, завантаження реквізитів з **Biała Lista VAT**, масова синхронізація всіх NIP.
-
-### 2. Автоматичне завантаження та локальний архів UPO
-- Фонове отримання `Numer KSeF` та **UPO** одразу після відправки.
-- Збереження повного комплекту у `{NIP}/{YYYY-MM}/`: офіційний XML фактури, 1-сторінковий PDF, **`_UPO.xml`** і **`_UPO.pdf`**, а також вивантаження **`archiwum_upo_{NIP}.zip`** із реєстром `MANIFEST_UPO.csv`.
-
-### 3. Редактор FA(3) (`1-0E`), Живий PDF-перегляд і Валідатор
-- **3-рівнева Pre-Flight перевірка:** офіційна XSD-валідація `FA3_schemat.xsd` + понад 20 семантичних правил (`JST`, `GV`, `StanPrzed=1`, курси валют, `MPP`, `GTU_01..13`, перевірка дублікатів) із червоною підсвіткою проблемних полів.
-- Автонумерація `FV/RRRR/MM/NNN`, дублювання та коректа **KOR** в 1 клік, `Miejsce wystawienia (P_1M)`, режим **`offline24`**, миттєва підготовка `.eml` із PDF для клієнта.
-
-### 4. Локальний Smart Import (Офлайн OCR + Excel/CSV + XML)
-- **Офлайн OCR (`0 AI-кредитів`):** розпізнавання PNG/JPG і багатосторінкових PDF через **RapidOCR ONNX** та **OpenCV** (автовирівнювання `±8°`, `CLAHE`, рендер `2.5x`).
-- **8 шаблонів польських систем:** Comarch Optima, Fakturownia, iFirma, inFakt, InsERT Subiekt, Symfonia, wFirma та універсальний шаблон.
-- Імпорт **Excel (`.xlsx`)**, **CSV** (`UTF-8`/`CP1250`), **XML FA(3)**, **HTML/EML/DOCX**, а також розділення багатосторінкового PDF (`Split PDF`).
-
-### 5. Бухгалтерський і банківський експорт
-- **Fakturownia.pl та inFakt.pl:** пряма інтеграція через **REST API**, профілі **CSV** та **JSON**.
-- **Польські стандарти:** **InsERT GT / Rewizor / nexo PRO** (`.epp`), **Comarch Optima XML**, **Sage Symfonia FK**, **JPK_FA(4) XML**, банківський пакет **Elixir-0 (`.pli`)** і **QR-коди ZBP 2D**.
-
-### 6. Мобільний доступ (HTTPS + QR) та Системний трей
-- Підключення смартфона або планшета через **Cloudflare Quick Tunnel (HTTPS)**, **Tailscale VPN** або **LAN Wi-Fi** за одноразовим QR-кодом і 6-значним PIN.
-
-### 7. Безпека, Персоналізація та База знань
-- Інтерфейс **PL / UA / EN**, світла/темна/системна тема, кастомні акценти, вбудована офлайн База знань із 26 прикладами FA(3), шифрування через **Windows DPAPI** та ACID-бекап SQLite.
-
----
-
-## Історія релізів
-
-- **`v3.6.0` (2026-12-03):** Ребрендинг у **Fakturnik**, інсталятор `Fakturnik-Setup-3.6.0.exe` та пакет `MSIX` для Microsoft Store, OpenCV Deskew + CLAHE для офлайн OCR, парсинг Markdown-таблиць, неблокуюча відправка `.eml`.
-- **`v3.5.x` (2026-12-02 — 2026-12-03):** Живий PDF-перегляд, інтеграція Fakturownia/inFakt API, автоархів UPO, латинська модель PP-OCR ONNX, живий статус KSeF, перероблений сайдбар та налаштування.
-- **`v3.1.0` – `v3.4.1` (2026-11-23 — 2026-11-25):** Ядро KSeF 2.0 + FA(3) 1-0E, XAdES / Profil Zaufany, `offline24` KOD II, NBP/VIES/Biała Lista, InsERT `.epp`, Comarch XML, JPK_FA(4), Elixir-0, QR ZBP 2D, мобільний доступ HTTPS+QR.
+| Пакет | Система | Посилання |
+| :--- | :--- | :---: |
+| **Windows Installer (`.exe`)** | Windows 10 / 11 (x64) | [Завантажити `Fakturnik-Setup-3.6.0.exe`](https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/Fakturnik-Setup-3.6.0.exe) |
+| **Microsoft Store Package (`.msix`)** | Windows 10 2004+ / Windows 11 (x64) | [Завантажити `Fakturnik-v3.6.0-x64.msix`](https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/Fakturnik-v3.6.0-x64.msix) |
+| **Portable ZIP (`onedir`)** | Windows 10 / 11 (x64, без встановлення) | [Завантажити `Fakturnik-win64-onedir.zip`](https://github.com/santoni-star/fakturnik/releases/download/v3.6.0/Fakturnik-win64-onedir.zip) |
